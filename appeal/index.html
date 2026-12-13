@@ -1,1 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You keep them in school | Allan Hancock College Foundation</title>
+<meta name="description" content="When a surprise bill hits, your gift helps keep a Hancock student in school. Give to the President's Circle by December 31.">
+<meta property="og:title" content="You keep them in school">
+<meta property="og:description" content="When a surprise bill hits, your gift helps keep a Hancock student in school.">
+<meta property="og:type" content="website">
+<!-- EDIT: add og:image once the photo is uploaded, e.g. https://getreal-ahcfoundation.org/appeal/student.jpg -->
+<style>
+  :root {
+    --midnight: #003E5A;
+    --blue: #0033A0;
+    --yellow: #FFCD00;
+    --ink: #1d1d1b;
+    --paper: #ffffff;
+    --soft: #f4f6f7;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .sans { font-family: Arial, Helvetica, sans-serif; }
+  a { color: var(--blue); }
 
+  header.bar {
+    background: var(--midnight);
+    color: #fff;
+    padding: 14px 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  header.bar strong { color: var(--yellow); font-weight: 700; }
+
+  .hero {
+    background: var(--midnight);
+    color: #fff;
+    padding: 8px 20px 40px;
+  }
+  .wrap { max-width: 660px; margin: 0 auto; }
+  .hero h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.15;
+    margin: 18px 0 14px;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero p { margin: 0 0 22px; font-size: 20px; }
+
+  .btn {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--midnight);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 6px;
+  }
+  .btn:hover, .btn:focus { background: #ffe066; }
+
+  .photo { margin: 0; }
+  .photo img { display: block; width: 100%; height: auto; }
+  .photo figcaption {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-style: italic;
+    color: #555;
+    padding: 8px 20px 0;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  main { padding: 32px 20px 8px; }
+  main p { margin: 0 0 20px; }
+  .pull {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    color: var(--midnight);
+    font-size: 22px;
+    line-height: 1.35;
+    border-left: 5px solid var(--yellow);
+    padding-left: 16px;
+    margin: 28px 0;
+  }
+  .sig { margin-top: 28px; }
+  .sig .name { font-weight: 700; margin: 0; }
+  .sig .title { margin: 0; font-size: 16px; color: #555; font-family: Arial, Helvetica, sans-serif; }
+
+  .give {
+    background: var(--soft);
+    padding: 36px 20px 40px;
+    margin-top: 24px;
+  }
+  .give h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--midnight);
+    font-size: 28px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+  .give .sub { margin: 0 0 22px; }
+  .amounts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .amounts a {
+    display: block;
+    text-align: center;
+    background: #fff;
+    border: 2px solid var(--midnight);
+    color: var(--midnight);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    padding: 16px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  .amounts a:hover, .amounts a:focus { background: var(--midnight); color: #fff; }
+  .note { font-size: 16px; font-family: Arial, Helvetica, sans-serif; color: #333; margin: 0 0 8px; }
+
+  .other {
+    padding: 28px 20px 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+  }
+  .other h3 { color: var(--midnight); font-size: 18px; margin: 0 0 6px; }
+  .other p { margin: 0 0 18px; }
+
+  footer {
+    background: var(--midnight);
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    padding: 22px 20px;
+    margin-top: 28px;
+  }
+  footer a { color: var(--yellow); }
+  footer p { margin: 0 0 6px; }
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">Allan Hancock College Foundation &middot; <strong>President's Circle</strong></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>When a surprise bill hits, your gift helps <span>keep a student in school.</span></h1>
+    <p>Give to the President's Circle by December 31.</p>
+    <a class="btn js-give" href="#give">Keep a student in school</a>
+  </div>
+</section>
+
+<!-- EDIT: put the same student photo used in the letter at appeal/student.jpg.
+     If the file isn't there, this block hides itself. -->
+<figure class="photo" id="photo">
+  <img src="student.jpg" alt="A Hancock College student on campus" onerror="document.getElementById('photo').style.display='none'">
+  <figcaption>Your gift helps keep students like her on the way to finishing.</figcaption>
+</figure>
+
+<main>
+  <div class="wrap">
+    <p>Dear friend,</p>
+
+    <p>An unexpected expense can end a young person's college career.</p>
+
+    <p>A car repair. A rent increase. A trip to the emergency room. Any one of them can force a student to choose between staying enrolled at Hancock and stopping out to pay the bill. And once students leave, most don't come back.</p>
+
+    <p>Most Hancock students go part time because they also work. For them, a bill for a few hundred dollars can undo everything they're working for.</p>
+
+    <p>Last spring, one of our students was attacked by a customer at the fast-food restaurant where she worked. She came back to Hancock this fall anyway. But $260 in fees stood between her and enrolling. The Foundation covered that bill, because someone like you had given with no strings attached.</p>
+
+    <p class="pull">You keep them in school.</p>
+
+    <p>A gift to the President's Circle goes where it's needed most: a lab fee, a trip to an academic conference, a bill that shows up the week before the semester starts. You'll join hundreds of Hancock supporters. Some have given every year for more than a decade.</p>
+
+    <p>Will you make a gift today, before the year ends?</p>
+
+    <div class="sig">
+      <p>With gratitude,</p>
+      <p class="name">Jon Hooten, Ph.D.</p>
+      <p class="title">Executive Director, Allan Hancock College Foundation</p>
+    </div>
+  </div>
+</main>
+
+<section class="give" id="give">
+  <div class="wrap">
+    <h2>Yes, I'll help keep a student in school.</h2>
+    <p class="sub">Choose a gift to the President's Circle.</p>
+
+    <!-- EDIT amounts here. The links are filled in by the script below. -->
+    <div class="amounts">
+      <a class="js-give" data-amount="100" href="#">$100</a>
+      <a class="js-give" data-amount="250" href="#">$250</a>
+      <a class="js-give" data-amount="500" href="#">$500</a>
+      <a class="js-give" data-amount="" href="#">Other</a>
+    </div>
+
+    <p class="note"><strong>Gifts made by December 31 count toward your 2026 giving.</strong></p>
+    <p class="note">You can make it a monthly gift on the next page.</p>
+  </div>
+</section>
+
+<section class="other">
+  <div class="wrap">
+    <h3>Prefer to give by mail?</h3>
+    <p>Use the reply card in Jon's letter, or send a check payable to Allan Hancock College Foundation, 800 S. College Drive, Santa Maria, CA 93454. Checks postmarked by December 31 count toward your 2026 giving.</p>
+
+    <h3>Rather talk it through?</h3>
+    <p>Call Jon at <a href="tel:+18059252004">805-925-2004</a>. If you're 70&frac12; or older, ask about giving from your IRA.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Allan Hancock College Foundation &middot; 800 S. College Drive, Santa Maria, California 93454 &middot; 805-925-2004</p>
+    <p>The Foundation is a 501(c)(3) nonprofit. Gifts are tax-deductible to the extent allowed by law.</p>
+  </div>
+</footer>
+
+<script>
+  // ===== EDIT THESE TWO SETTINGS =====
+  // 1) The President's Circle donation form (Raiser's Edge or other).
+  var GIVE_URL = "https://www.ahcfoundation.org/give";
+  // 2) If the form can pre-fill an amount from the URL, put the parameter name here
+  //    (for example "amount"). Leave it "" if it can't; every button then opens the form plain.
+  var AMOUNT_PARAM = "";
+  // ===================================
+
+  (function () {
+    var links = document.querySelectorAll(".js-give");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.getAttribute("href") === "#give") continue; // hero button scrolls to the amounts
+      var url = GIVE_URL;
+      var amt = a.getAttribute("data-amount");
+      if (AMOUNT_PARAM && amt) {
+        url += (url.indexOf("?") === -1 ? "?" : "&") + encodeURIComponent(AMOUNT_PARAM) + "=" + encodeURIComponent(amt);
+      }
+      a.setAttribute("href", url);
+    }
+  })();
+</script>
+</body>
+</html>
