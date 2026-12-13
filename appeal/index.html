@@ -28,32 +28,19 @@
     background: #fff;
   }
   a { color: var(--blue); }
-  .wrap { max-width: 640px; margin: 0 auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
   header.bar {
     background: var(--midnight);
     color: #fff;
-    padding: 14px 20px;
+    padding: 14px 0;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
     letter-spacing: .06em;
     text-transform: uppercase;
+    border-bottom: 1px solid rgba(255,255,255,.12);
   }
   header.bar strong { color: var(--yellow); }
-
-  .hero {
-    background: var(--midnight);
-    color: #fff;
-    padding: 12px 20px 44px;
-  }
-  .hero h1 {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(32px, 7vw, 48px);
-    line-height: 1.12;
-    margin: 18px 0 16px;
-  }
-  .hero h1 span { color: var(--yellow); }
-  .hero p { margin: 0 0 26px; font-size: 21px; }
 
   .btn {
     display: inline-block;
@@ -63,24 +50,42 @@
     font-weight: 700;
     font-size: 21px;
     text-decoration: none;
-    padding: 18px 34px;
+    padding: 18px 36px;
     border-radius: 6px;
   }
   .btn:hover, .btn:focus { background: #ffe066; }
 
-  .photo { margin: 0; }
-  .photo img { display: block; width: 100%; height: auto; }
-  .photo figcaption {
+  /* ---------- HERO ---------- */
+  .hero { background: var(--midnight); color: #fff; }
+  .hero .wrap { padding-top: 12px; padding-bottom: 40px; }
+  .hero h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(32px, 6vw, 50px);
+    line-height: 1.1;
+    margin: 18px 0 16px;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero p { margin: 0 0 26px; font-size: 21px; }
+  .hero .deadline-sm { font-family: Arial, Helvetica, sans-serif; font-size: 15px; opacity: .85; margin: 14px 0 0; }
+
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
     font-style: italic;
     color: #555;
-    padding: 8px 20px 0;
-    max-width: 640px;
-    margin: 0 auto;
+    padding-top: 8px;
   }
+  .hero figcaption { color: rgba(255,255,255,.8); }
 
-  .yes { padding: 36px 20px 8px; }
+  /* Phone: photo runs full width under the button, cropped short */
+  .hero-photo { margin: 30px -20px 0; }
+  .hero-photo img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; }
+  .hero-photo figcaption { padding-left: 20px; padding-right: 20px; }
+
+  /* ---------- YES ---------- */
+  .yes .wrap { padding-top: 36px; padding-bottom: 36px; }
   .yes h2 {
     font-family: Arial, Helvetica, sans-serif;
     color: var(--midnight);
@@ -88,96 +93,122 @@
     line-height: 1.2;
     margin: 0 0 16px;
   }
-  .yes h2 .check { color: var(--midnight); background: var(--yellow); border-radius: 4px; padding: 0 8px; margin-right: 6px; }
-  .yes p { margin: 0 0 18px; }
+  .yes h2 .check { background: var(--yellow); border-radius: 4px; padding: 0 8px; margin-right: 6px; }
+  .yes p { margin: 0 0 16px; }
   .deadline {
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 700;
     color: var(--midnight);
     border-left: 5px solid var(--yellow);
     padding-left: 14px;
-    margin: 24px 0 28px;
+    margin: 22px 0 26px;
   }
+  .yes-photo { margin-top: 32px; }
+  .yes-photo img { aspect-ratio: 3 / 2; object-fit: cover; }
 
-  .mail {
-    background: var(--soft);
-    padding: 30px 20px;
-    margin-top: 32px;
-  }
+  /* ---------- MAIL / OTHER WAYS ---------- */
+  .mail { background: var(--soft); }
+  .mail .wrap { padding-top: 28px; padding-bottom: 28px; }
+  .mail .inner { max-width: 720px; }
   .mail h3 { font-family: Arial, Helvetica, sans-serif; color: var(--midnight); font-size: 20px; margin: 0 0 8px; }
   .mail p { margin: 0 0 12px; font-size: 18px; }
-
-  .other {
-    padding: 28px 20px 8px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-  }
-  .other h3 { color: var(--midnight); font-size: 18px; margin: 0 0 6px; }
-  .other p { margin: 0 0 18px; }
+  .mail .ways { font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: #333; margin: 14px 0 0; }
 
   footer {
     background: var(--midnight);
     color: #fff;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px;
-    padding: 22px 20px;
-    margin-top: 24px;
+    font-size: 13px;
+    padding: 18px 0;
   }
-  footer p { margin: 0 0 6px; }
+  footer p { margin: 0 0 4px; }
+
+  /* ---------- PHONE: Donate bar pinned to the bottom ---------- */
+  .sticky {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--midnight);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 12px rgba(0,0,0,.25);
+    transform: translateY(110%);
+    transition: transform .25s ease;
+    z-index: 10;
+  }
+  .sticky.show { transform: translateY(0); }
+  .sticky .btn { display: block; text-align: center; padding: 14px; font-size: 19px; }
+  body.has-sticky { padding-bottom: 76px; }
+
+  /* ---------- DESKTOP / TABLET ---------- */
+  @media (min-width: 860px) {
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 56px;
+      align-items: center;
+      padding-top: 40px;
+      padding-bottom: 48px;
+    }
+    .hero-photo { margin: 0; }
+    .hero-photo img { aspect-ratio: 4 / 5; max-height: 440px; border-radius: 8px; object-position: 50% 20%; }
+    .hero-photo figcaption { padding-left: 0; padding-right: 0; }
+
+    .yes .wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 56px;
+      align-items: center;
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+    .yes-photo { margin-top: 0; }
+    .yes-photo img { border-radius: 8px; }
+
+    .sticky { display: none; }
+    body.has-sticky { padding-bottom: 0; }
+  }
 </style>
 </head>
 <body>
 
 <header class="bar"><div class="wrap">Allan Hancock College Foundation &middot; <strong>President's Circle</strong></div></header>
 
-<!-- EDIT: the President's Circle giving form. Every Donate button uses this link. -->
+<!-- EDIT: every Donate button links to https://www.ahcfoundation.org/give -->
 <section class="hero">
   <div class="wrap">
-    <h1>Don't let a surprise bill <span>end a semester.</span></h1>
-    <p>When a surprise bill hits, your gift helps keep a Hancock student in school.</p>
-    <a class="btn" href="https://www.ahcfoundation.org/give">Donate now</a>
+    <div>
+      <h1>Don't let a surprise bill <span>end a semester.</span></h1>
+      <p>When a surprise bill hits, your gift helps keep a Hancock student in school.</p>
+      <a class="btn" id="topDonate" href="https://www.ahcfoundation.org/give">Donate now</a>
+      <p class="deadline-sm">Gifts made by December 31 count toward your 2026 giving.</p>
+    </div>
+    <figure class="hero-photo">
+      <img src="/appeal/student.jpg" width="1200" height="1500" alt="A Hancock culinary student mixing dough in a campus kitchen">
+      <figcaption>Your gift helps keep students like her on the way to finishing.</figcaption>
+    </figure>
   </div>
 </section>
-
-<figure class="photo">
-  <img src="/appeal/student.jpg" width="1200" height="1500" alt="A Hancock culinary student mixing dough in a campus kitchen">
-  <figcaption>Your gift helps keep students like her on the way to finishing.</figcaption>
-</figure>
 
 <section class="yes">
   <div class="wrap">
-    <h2><span class="check">&#10003;</span>Yes. I'll help keep a student in school this year.</h2>
-
-    <p>Most Hancock students work while they take classes. For them, a bill for a few hundred dollars can mean leaving school.</p>
-
-    <p>Your gift to the President's Circle goes where it's needed most, the week it's needed. Because of you, a student stays enrolled.</p>
-
-    <p class="deadline">Gifts made by December 31 count toward your 2026 giving.</p>
-
-    <a class="btn" href="https://www.ahcfoundation.org/give">Donate now</a>
+    <div>
+      <h2><span class="check">&#10003;</span>Yes. I'll help keep a student in school this year.</h2>
+      <p>Most Hancock students work while they take classes. For them, a bill for a few hundred dollars can mean leaving school.</p>
+      <p>Your gift to the President's Circle goes where it's needed most, the week it's needed. Because of you, a student stays enrolled.</p>
+      <p class="deadline">Gifts made by December 31 count toward your 2026 giving.</p>
+      <a class="btn" href="https://www.ahcfoundation.org/give">Donate now</a>
+    </div>
+    <figure class="yes-photo">
+      <img src="/appeal/student-2.jpg" width="1400" height="933" alt="A Hancock student working at a table on campus">
+      <figcaption>You keep students like him in school.</figcaption>
+    </figure>
   </div>
 </section>
 
-<figure class="photo" style="margin-top:36px">
-  <img src="/appeal/student-2.jpg" width="1400" height="933" alt="A Hancock student working at a table on campus">
-  <figcaption>You keep students like him in school.</figcaption>
-</figure>
-
-<section class="mail" style="margin-top:20px">
-  <div class="wrap">
+<section class="mail">
+  <div class="wrap"><div class="inner">
     <h3>Watch your mailbox.</h3>
     <p>Jon's letter is on its way, with the whole story. You can give here today, or use the reply card when it arrives. Either way, you keep a student in school.</p>
-  </div>
-</section>
-
-<section class="other">
-  <div class="wrap">
-    <h3>Prefer to mail a check?</h3>
-    <p>Make it payable to Allan Hancock College Foundation, 800 S. College Drive, Santa Maria, CA 93454. Checks postmarked by December 31 count toward your 2026 giving.</p>
-
-    <h3>Rather talk it through?</h3>
-    <p>Call Jon Hooten at <a href="tel:+18059252004">805-925-2004</a>. If you're 70&frac12; or older, ask about giving from your IRA.</p>
-  </div>
+    <p class="ways">Prefer to mail a check? Make it payable to Allan Hancock College Foundation, 800 S. College Drive, Santa Maria, CA 93454. Checks postmarked by December 31 count toward 2026. Rather talk it through, or give from your IRA? Call Jon Hooten at <a href="tel:+18059252004">805-925-2004</a>.</p>
+  </div></div>
 </section>
 
 <footer>
@@ -187,5 +218,22 @@
   </div>
 </footer>
 
+<!-- Phones only: Donate bar appears once the top button scrolls away -->
+<div class="sticky" id="sticky" aria-hidden="true">
+  <a class="btn" href="https://www.ahcfoundation.org/give" tabindex="-1">Donate now</a>
+</div>
+<script>
+  (function () {
+    var bar = document.getElementById('sticky');
+    var top = document.getElementById('topDonate');
+    if (!('IntersectionObserver' in window) || !bar || !top) return;
+    document.body.classList.add('has-sticky');
+    new IntersectionObserver(function (entries) {
+      var gone = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+      bar.classList.toggle('show', gone);
+      bar.setAttribute('aria-hidden', gone ? 'false' : 'true');
+    }).observe(top);
+  })();
+</script>
 </body>
 </html>
